@@ -560,6 +560,9 @@ build development environment in your machine.
 
 ## Install and test
 
+Use Node.js 26 for local development. The exact version is pinned in
+[`mise.toml`](./mise.toml). The Dev Container also uses Node.js 26.
+
 ```bash
 npm ci
 npm run test
