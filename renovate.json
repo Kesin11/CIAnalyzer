@@ -1,5 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "platformAutomerge": true,
   "extends": [
     "github>Kesin11/renovate-config:oss",
     ":prConcurrentLimit10",
