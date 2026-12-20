@@ -13,9 +13,9 @@ jobs:
   check_generated_schema:
     runs-on: ubuntu-latest
     container:
-      image: "node:26.14.0"
+      image: "node:26.15.0"
     steps:
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.npm
@@ -33,9 +33,9 @@ jobs:
   lint_fmt:
     runs-on: ubuntu-latest
     container:
-      image: "node:26.14.0"
+      image: "node:26.15.0"
     steps:
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.npm
@@ -49,13 +49,13 @@ jobs:
   build_and_test:
     runs-on: ubuntu-latest
     container:
-      image: "node:26.14.0"
+      image: "node:26.15.0"
     permissions:
       contents: read
       pull-requests: write
     steps:
       # Setup
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.npm
@@ -76,25 +76,25 @@ jobs:
           OS: ${{ runner.os }}
         run: |
           echo "{ \"job\": \"${JOB}\", \"node\": \"ubuntu-latest\", \"os\": \"${OS}\", \"container\": \"node:lts\" }" > custom_report.json
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@v7.0.2
         if: ${{ always() }}
         with:
           name: test_results
           path: |
             junit/*.xml
             custom_report.json
-      - uses: k1LoW/octocov-action@v1.5.1
+      - uses: k1LoW/octocov-action@v1.5.2
         name: Upload coverage
 
   smoke_test:
     runs-on: ubuntu-latest
     container:
-      image: "node:26.14.0"
+      image: "node:26.15.0"
     permissions:
       contents: read
     steps:
       # Setup
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.npm
@@ -111,9 +111,9 @@ jobs:
   docker-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.0
-      - uses: docker/setup-buildx-action@v4.1.0
-      - uses: docker/build-push-action@v7.2.0
+      - uses: actions/checkout@v7.0.1
+      - uses: docker/setup-buildx-action@v4.4.1
+      - uses: docker/build-push-action@v7.4.0
         with:
           context: .
           push: false
