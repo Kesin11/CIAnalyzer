@@ -12,7 +12,7 @@ jobs:
       contents: write
     steps:
       # Get next version
-      - uses: release-drafter/release-drafter@v8.0.0
+      - uses: release-drafter/release-drafter@v8.1.0
         id: release-drafter
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -25,7 +25,7 @@ jobs:
     permissions: {}
     # We use PAT for release-drafter, because GITHUB_TOKEN does not trigger 'push tag' event for build Docker workflow
     steps:
-      - uses: release-drafter/release-drafter@v8.0.0
+      - uses: release-drafter/release-drafter@v8.1.0
         with:
           publish: true
         env:
